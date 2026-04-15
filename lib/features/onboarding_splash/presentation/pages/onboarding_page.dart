@@ -1,10 +1,12 @@
 import 'package:erade_academy_app/core/constants/app_texts.dart';
-import 'package:erade_academy_app/features/onboarding/presentation/cubit/onboarding_cubit.dart';
-import 'package:erade_academy_app/features/onboarding/presentation/cubit/onboarding_state.dart';
-import 'package:erade_academy_app/features/onboarding/presentation/widgets/onboarding_dots_indicator.dart';
-import 'package:erade_academy_app/features/onboarding/presentation/widgets/onboarding_item.dart';
+import 'package:erade_academy_app/core/constants/app_routes.dart';
+import 'package:erade_academy_app/features/onboarding_splash/presentation/cubit/onboarding_cubit.dart';
+import 'package:erade_academy_app/features/onboarding_splash/presentation/cubit/onboarding_state.dart';
+import 'package:erade_academy_app/features/onboarding_splash/presentation/widgets/onboarding_dots_indicator.dart';
+import 'package:erade_academy_app/features/onboarding_splash/presentation/widgets/onboarding_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../../app/di.dart';
 
 class OnboardingPage extends StatelessWidget {
@@ -57,7 +59,12 @@ class _OnboardingView extends StatelessWidget {
                   child: SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: cubit.nextPage,
+                      onPressed: () async {
+                        final isCompleted = await cubit.nextPage();
+                        if (isCompleted && context.mounted) {
+                          context.go(AppRoutes.authGate);
+                        }
+                      },
                       child: const Text(AppTexts.next),
                     ),
                   ),

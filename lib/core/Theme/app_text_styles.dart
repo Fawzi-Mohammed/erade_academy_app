@@ -17,4 +17,9 @@ class AppTextStyles {
     fontSize: 20,
     fontWeight: FontWeight.w800,
   );
+  static const TextStyle extraBold40 = TextStyle(
+    color: AppColors.welcomeColor,
+    fontSize: 40,
+    fontWeight: FontWeight.w800,
+  );
 }

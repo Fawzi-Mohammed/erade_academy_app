@@ -7,5 +7,7 @@ class AppColors {
   static const Color containerBackgroundColor = Color(0xFFD9D9D9);
   static const Color descriptionColor = Color(0xFF696969);
   static const Color splashTitleColor = Color(0xFF4F6466);
-  
+  static const Color welcomeColor = Color(0xFF566A6C);
+  static const Color loginAsVisitorButtonColor = Color(0xFF888585);
+  static const Color hederColor = Color(0xFFF3F3F9);
 }

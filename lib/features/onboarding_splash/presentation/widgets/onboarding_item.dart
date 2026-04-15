@@ -1,7 +1,7 @@
 import 'package:erade_academy_app/core/Theme/app_colors.dart';
 import 'package:erade_academy_app/core/Theme/app_text_styles.dart';
 import 'package:erade_academy_app/core/constants/app_texts.dart';
-import 'package:erade_academy_app/features/onboarding/presentation/models/onboarding_item_model.dart';
+import 'package:erade_academy_app/features/onboarding_splash/presentation/models/onboarding_item_model.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingItem extends StatelessWidget {

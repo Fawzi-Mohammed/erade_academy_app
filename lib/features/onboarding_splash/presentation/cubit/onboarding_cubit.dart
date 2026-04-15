@@ -32,23 +32,21 @@ class OnboardingCubit extends Cubit<OnboardingState> {
 
   void onPageChanged(int index) {
     emit(
-      state.copyWith(
-        currentPage: index,
-        isLastPage: index == pages.length - 1,
-      ),
+      state.copyWith(currentPage: index, isLastPage: index == pages.length - 1),
     );
   }
 
-  Future<void> nextPage() async {
+  Future<bool> nextPage() async {
     if (state.isLastPage) {
       await completeOnboarding();
-      return;
+      return true;
     }
 
     await pageController.nextPage(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
+    return false;
   }
 
   // Future<void> skipToLastPage() async {
