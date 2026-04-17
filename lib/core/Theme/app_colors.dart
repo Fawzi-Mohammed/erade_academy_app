@@ -10,4 +10,6 @@ class AppColors {
   static const Color welcomeColor = Color(0xFF566A6C);
   static const Color loginAsVisitorButtonColor = Color(0xFF888585);
   static const Color hederColor = Color(0xFFF3F3F9);
+  static const Color hintTextFiledColor = Color(0xFFBDBDBD);
+  static const Color obscureIconColor = Color(0xFFB5B5BE);
 }

@@ -11,7 +11,7 @@ class AuthHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Container(
-        height: 56,
+        height: 35,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         color: AppColors.hederColor,
         child: Stack(
