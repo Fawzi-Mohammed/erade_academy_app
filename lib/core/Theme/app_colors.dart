@@ -12,4 +12,9 @@ class AppColors {
   static const Color hederColor = Color(0xFFF3F3F9);
   static const Color hintTextFiledColor = Color(0xFFBDBDBD);
   static const Color obscureIconColor = Color(0xFFB5B5BE);
+  static const Color forgetPasswordTextButtonColor = Color(0xFF838383);
+  static const Color dialogTitleColor = Color(0xFF242E42);
+  static const Color dialogSubTitleColor = Color(0xFF8A8A8F);
+  static const Color doneButtonColor = Color(0xFF4CE5B1);
+  static const Color cancelDialogButtonColor = Color(0xFFC8C7CC);
 }

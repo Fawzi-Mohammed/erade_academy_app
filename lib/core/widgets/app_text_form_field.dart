@@ -8,11 +8,17 @@ class AppTextFormField extends StatefulWidget {
     this.validator,
     this.isPassword = false,
     this.hintText,
+    this.keyboardType,
+    this.controller,
+    this.onChanged,
   });
 
   final String? Function(String?)? validator;
   final bool isPassword;
   final String? hintText;
+  final TextInputType? keyboardType;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
 
   @override
   State<AppTextFormField> createState() => _AppTextFormFieldState();
@@ -36,22 +42,24 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: widget.controller,
       validator: widget.validator,
       obscureText: _isObscure,
+      keyboardType: widget.keyboardType,
+      onChanged: widget.onChanged,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       cursorColor: Colors.black,
       decoration: InputDecoration(
         hintText: widget.hintText,
         hintStyle: AppTextStyles.extraBold14,
-        filled:  true,
+        filled: true,
         fillColor: AppColors.hederColor,
 
         suffixIcon: widget.isPassword
             ? IconButton(
                 onPressed: _toggleVisibility,
                 icon: Icon(
-                  _isObscure
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility,
+                  _isObscure ? Icons.visibility_off_outlined : Icons.visibility,
                 ),
               )
             : null,

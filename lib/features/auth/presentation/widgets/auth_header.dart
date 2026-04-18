@@ -1,11 +1,15 @@
 import 'package:erade_academy_app/core/Theme/app_colors.dart';
+import 'package:erade_academy_app/core/Theme/app_text_styles.dart';
+import 'package:erade_academy_app/core/constants/app_routes.dart';
 import 'package:erade_academy_app/core/constants/app_images.dart';
-import 'package:erade_academy_app/core/constants/app_texts.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 
 class AuthHeader extends StatelessWidget {
-  const AuthHeader({super.key});
+  const AuthHeader({super.key, required this.title});
+
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +24,13 @@ class AuthHeader extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: IconButton(
-                onPressed: () => Navigator.of(context).maybePop(),
+                onPressed: () {
+                  if (context.canPop()) {
+                    context.pop();
+                  } else {
+                    context.go(AppRoutes.authGate);
+                  }
+                },
                 icon: SvgPicture.asset(
                   AppImages.backIcon,
                   width: 12,
@@ -28,16 +38,7 @@ class AuthHeader extends StatelessWidget {
                 ),
               ),
             ),
-            const Center(
-              child: Text(
-                AppTexts.login,
-                style: TextStyle(
-                  color: Color(0xFF111111),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
+            Center(child: Text(title, style: AppTextStyles.medium16)),
           ],
         ),
       ),
